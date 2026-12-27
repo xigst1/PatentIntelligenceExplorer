@@ -35,3 +35,7 @@ The owner approved 100 publications for the initial demo. Freeze the 19 M0 graph
 ## 2026-12-26 — Full extraction
 
 The owner selected the full projection including titles and abstracts. Billing was disabled. The first full run used a 390 GiB cap and returned all 100 IDs. Reuse the local export for transformations. Review quota before any further extraction.
+
+## 2026-12-27 — M2 analytics
+
+Preserve original claim numbering, including canceled ranges. Keep flagged references for inspection and exclude them from traversal. Claim types are heuristic. Compare same-numbered positions and check alternatives manually. Preserve external citation targets while reporting local coverage separately. Keep the eight derived tables outside Git.

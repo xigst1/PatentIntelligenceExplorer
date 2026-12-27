@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 478" width="900" height="478" role="img" aria-label="Direct citations for US-2025061465-A1">
+<rect width="900" height="478" rx="12" fill="#f5f8fa"/>
+<defs>
+<marker id="tip" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto">
+<path d="M0 0 L6 3 L0 6 Z" fill="#59758b"/>
+</marker>
+</defs>
+<text x="450" y="35" text-anchor="middle" font-family="monospace" font-size="14" fill="#183248">SELECTED PUBLICATION</text>
+<text x="130" y="35" text-anchor="middle" font-family="monospace" font-size="14" fill="#11685b">CITES THE SEED (4)</text>
+<path d="M231 196.0 C286 196.0 293 259.0 348 259.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="29" y="180.0" width="202" height="32" rx="6" fill="#11685b"/>
+<text x="130" y="201.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">CN-121277967-A</text>
+<path d="M231 238.0 C286 238.0 293 259.0 348 259.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="29" y="222.0" width="202" height="32" rx="6" fill="#11685b"/>
+<text x="130" y="243.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">CN-121787410-A</text>
+<path d="M231 280.0 C286 280.0 293 259.0 348 259.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="29" y="264.0" width="202" height="32" rx="6" fill="#11685b"/>
+<text x="130" y="285.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2025292262-A1</text>
+<path d="M231 322.0 C286 322.0 293 259.0 348 259.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="29" y="306.0" width="202" height="32" rx="6" fill="#11685b"/>
+<text x="130" y="327.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2026093716-A1</text>
+<text x="770" y="35" text-anchor="middle" font-family="monospace" font-size="14" fill="#315b94">CITED BY THE SEED (9)</text>
+<path d="M551 259.0 C606 259.0 613 91.0 668 91.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="75.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="96.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2010274744-A1</text>
+<path d="M551 259.0 C606 259.0 613 133.0 668 133.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="117.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="138.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2012278365-A1</text>
+<path d="M551 259.0 C606 259.0 613 175.0 668 175.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="159.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="180.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2016239847-A1</text>
+<path d="M551 259.0 C606 259.0 613 217.0 668 217.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="201.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="222.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2020380074-A1</text>
+<path d="M551 259.0 C606 259.0 613 259.0 668 259.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="243.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="264.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2021241313-A1</text>
+<path d="M551 259.0 C606 259.0 613 301.0 668 301.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="285.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="306.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2022230089-A1</text>
+<path d="M551 259.0 C606 259.0 613 343.0 668 343.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="327.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="348.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2023095935-A1</text>
+<path d="M551 259.0 C606 259.0 613 385.0 668 385.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="369.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="390.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2024273289-A1</text>
+<path d="M551 259.0 C606 259.0 613 427.0 668 427.0" fill="none" stroke="#59758b" stroke-width="1.5" marker-end="url(#tip)"/>
+<rect x="669" y="411.0" width="202" height="32" rx="6" fill="#315b94"/>
+<text x="770" y="432.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">WO-2021107982-A1</text>
+<rect x="349" y="243.0" width="202" height="32" rx="6" fill="#183248"/>
+<text x="450" y="264.0" text-anchor="middle" font-family="monospace" font-size="14" fill="white">US-2025061465-A1</text>
+</svg>
