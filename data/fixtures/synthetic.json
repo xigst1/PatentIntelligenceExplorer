@@ -1,0 +1,20 @@
+[
+  {
+    "publication_number": "DEMO-A1", "application_number": "DEMO-APP",
+    "publication_date": "20250220", "grant_date": "0",
+    "cpc": [{"code":"DEMO01/005"}, {"code":"DEMO01/005"}],
+    "citation": [{"publication_number":"DEMO-EXTERNAL", "category":"SEA"}],
+    "claims_localized": [{"language":"en", "text":"1. A synthetic example.", "truncated":"false"}]
+  },
+  {
+    "publication_number": "DEMO-B2", "application_number": "DEMO-APP",
+    "publication_date": "20260324", "grant_date": "20260324",
+    "cpc": [{"code":"DEMO01/005"}],
+    "citation": [
+      {"publication_number":"DEMO-EXTERNAL", "category":"SEA"},
+      {"publication_number":"", "npl_text":" Fictional reference\n", "category":"APP"},
+      {"publication_number":"", "npl_text":"Fictional reference", "category":"APP"}
+    ],
+    "claims_localized": []
+  }
+]
