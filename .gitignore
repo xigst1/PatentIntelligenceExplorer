@@ -228,3 +228,4 @@ __marimo__/
 # Local acquisition and derived snapshots
 /data/raw/
 /data/snapshots/
+/data/analytics/
