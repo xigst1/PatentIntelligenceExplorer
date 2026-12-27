@@ -2,7 +2,7 @@
 
 How do patent claims change between application and grant? Which publications cite the invention, and what earlier work does it reference?
 
-This Python project explores those questions with a reproducible data pipeline, DuckDB queries and NetworkX graphs. **M0–M2 are implemented.** The notebooks and command-line tools run locally. Retrieval evaluation (M3) and the Streamlit dashboard (M4) are planned.
+This Python project explores those questions with a reproducible data pipeline, DuckDB queries and NetworkX graphs. **M0–M3 are implemented.** The notebooks and command-line tools run locally. The Streamlit dashboard (M4) is planned.
 
 ## Case study · One application, two publications
 
@@ -34,6 +34,7 @@ The four incoming citations reflect the 100-publication sample. Other publicatio
 | [M0 · Source verification](docs/m0.md) | Reconciles publication IDs across Google Patents and BigQuery, checks coverage and investigates duplicate classifications and references. |
 | [M1 · Data foundation](docs/m1.md) | Estimates and caps BigQuery scans, then uses DuckDB to turn nested JSON into timestamped Parquet snapshots with checksums, row counts and date warnings. |
 | [M2 · Claim and citation analytics](docs/m2.md) | Segments claims, preserves canceled positions, extracts explicit dependencies, compares versions and builds directed citation graphs with source categories. |
+| [M3 · Retrieval and evaluation](docs/m3.md) | Compares BM25, MiniLM and hybrid search using rank-blind relevance judgments and a reproducible pilot benchmark. |
 
 ### What the sample covers
 
@@ -80,3 +81,39 @@ Choose the project's `.venv` kernel in a notebook editor and select **Run All**.
 ### Reproduce the real corpus
 
 Follow [M1 exercises 4–7](docs/m1.md#exercise-4-estimate-a-bigquery-scan-from-python) for authentication, dry runs, extraction and local rebuilding. The first full-text extraction scanned about **380 GiB** for 100 documents. Check current estimates and remaining quota before executing. Raw exports and generated tables stay local. See the [decision log](docs/decisions.md) for the project history.
+
+## Search and evaluation
+
+[SearchPipeline](patents/pipeline.py) accepts a query, method, result limit and optional publication IDs to exclude. The following example runs locally with synthetic documents.
+
+```python
+from pathlib import Path
+from patents.pipeline import SearchPipeline
+from patents.retrieval import DEMO
+
+search = SearchPipeline(DEMO, Path("data/embeddings"))
+for hit in search.search("customer inquiries", method="bm25", top_k=3):
+    print(hit.rank, hit.publication_id, hit.title)
+```
+
+Choose `dense` for cosine search with [MiniLM](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) or `hybrid` for Reciprocal Rank Fusion. First use downloads model files. Inference runs locally. Fusion uses 20 candidates per method and k = 60. Scores have different meanings across methods.
+
+### Exploratory pilot
+
+One reviewer graded 22 query–publication pairs under time pressure across three questions. Grades 2–3 counted as relevant. Recall is relative to the judged pool. The table averages each metric equally across questions.
+
+| Method | Precision@5 | Pooled recall@5 | MRR@5 | NDCG@5 |
+|---|---:|---:|---:|---:|
+| BM25 | 0.400 | 0.694 | 0.833 | 0.652 |
+| MiniLM | 0.533 | 0.917 | 0.833 | 0.809 |
+| Hybrid | 0.400 | 0.694 | 0.833 | 0.663 |
+
+Removing the first question changes the NDCG leader from MiniLM to hybrid. The sample is too small to recommend one method across tasks. Raw grades and patent exports stay local. Reproducing these exact scores requires the original review session.
+
+### M3 notebooks
+
+1. [Retrieval](notebooks/04_retrieval.ipynb) covers tokenization, BM25, embeddings and rank fusion.
+2. [Review](notebooks/05_evaluation.ipynb) collects judgments with ranks hidden.
+3. [Metrics](notebooks/05b_metrics.ipynb) explains the calculations.
+4. [Benchmark](notebooks/05c_benchmark.ipynb) examines errors, sensitivity and warm latency.
+5. [Integration](notebooks/06_retrieval_pipeline.ipynb) checks search results, cache reuse and pilot reproducibility. It works without grades and skips report generation when no matching session is available.

@@ -39,3 +39,29 @@ The owner selected the full projection including titles and abstracts. Billing w
 ## 2026-12-27 — M2 analytics
 
 Preserve original claim numbering, including canceled ranges. Keep flagged references for inspection and exclude them from traversal. Claim types are heuristic. Compare same-numbered positions and check alternatives manually. Preserve external citation targets while reporting local coverage separately. Keep the eight derived tables outside Git.
+
+## 2026-12-27 — M3 lexical baseline
+
+Index one document per publication. Use the longest nonempty English title and abstract among entries explicitly marked untruncated, breaking length ties alphabetically after whitespace normalization. Flag alternative versions for review. Six publications in the original snapshot have multiple distinct English abstracts. Preserve the original snapshot.
+
+The first BM25 implementation uses Python to expose individual term scores. It uses positive log IDF, k1 = 1.5, b = 0.75 and one contribution per distinct query token. Split punctuation and retain stop words by default. Only return matches, breaking score ties by publication ID. These choices are provisional until evaluation.
+
+## 2026-12-27 — M3.3 semantic baseline
+
+Use the [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) ONNX export on CPU. The tokenizer and weights share a pinned revision. Average non-padding token embeddings and normalize to unit length. Search by exact cosine similarity. Store vectors, ordered IDs, encoder identity and token lengths in ignored local NumPy archives. This avoids installing PyTorch. Two documents in the initial sample exceed the 256-token limit. Revisit truncation during error analysis.
+
+## 2026-12-27 — M3.4 hybrid baseline
+
+Use equal-weight Reciprocal Rank Fusion over the top 20 candidates from each method, with one-based ranks and k = 60. Missing documents contribute zero. Apply exclusions before ranking and break ties by publication ID. Candidate depth and k are experimental defaults pending human evaluation.
+
+## 2026-12-27 — M3.5 review protocol
+
+Pool the top five publications from each baseline per question, deduplicate within each question and shuffle with a fixed seed. The 10 exploratory questions produce 83 review cards on the original snapshot. Hide methods and ranks, preserve 0–3 human grades, and leave skipped pairs unjudged. Use grades 2 and 3 as binary positives. Limit initial comparisons to K ≤ 5 and label recall as pooled. The local session stores the review plan and SQLite judgments under ignored data/evaluation. Changing the plan creates a separate session.
+
+## 2026-12-27 — M3.7 pilot
+
+Use only complete Q01–Q03 pools for the exploratory benchmark. The reviewer reported time pressure. Keep all original labels, avoid claims of general superiority, and show per-query and leave-one-query-out results. Use the saved rankings for quality and verify local rankings before timing. No additional grading is required for this pilot.
+
+## 2026-12-27 — M3.8 integration
+
+Use SearchPipeline per snapshot with lazy dense loading. Keep the three methods selectable. Check corpus fingerprint, model, fusion parameters and live top-K IDs before reproducing pilot scores. Store versioned derived reports beside the local review, outside Git. A separate review is required for any new benchmark claims.
