@@ -224,3 +224,7 @@ __marimo__/
 
 # Local discussion history contains personal context
 /docs/project_handoff.md
+
+# Local acquisition and derived snapshots
+/data/raw/
+/data/snapshots/
