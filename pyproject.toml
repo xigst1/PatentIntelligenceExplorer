@@ -9,6 +9,8 @@ dependencies = [
     "networkx>=3.7",
     "numpy>=2.5.5",
     "onnxruntime>=1.32.0",
+    "plotly>=6,<7",
+    "streamlit>=1.69,<2",
     "tokenizers>=1.0.1",
 ]
 

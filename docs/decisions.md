@@ -65,3 +65,7 @@ Use only complete Q01–Q03 pools for the exploratory benchmark. The reviewer re
 ## 2026-12-27 — M3.8 integration
 
 Use SearchPipeline per snapshot with lazy dense loading. Keep the three methods selectable. Check corpus fingerprint, model, fusion parameters and live top-K IDs before reproducing pilot scores. Store versioned derived reports beside the local review, outside Git. A separate review is required for any new benchmark claims.
+
+## 2026-12-27 — M4 local dashboard
+
+Retain the directed Plotly network alongside the locally bundled D3 layout. Keep graph traversal in NetworkX and analyze claim paths separately for each version. Reuse the M3 search pipeline with a per-resource lock. Read the saved pilot only when its artifacts match the corpus. Keep preliminary grades local. The normal launch hides diagnostics and `?lab=1` restores them for notebook exercises. See [M4](m4.md) for setup and release boundaries. Deployment and project licensing remain open.

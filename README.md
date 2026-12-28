@@ -2,7 +2,28 @@
 
 How do patent claims change between application and grant? Which publications cite the invention, and what earlier work does it reference?
 
-This Python project explores those questions with a reproducible data pipeline, DuckDB queries and NetworkX graphs. **M0–M3 are implemented.** The notebooks and command-line tools run locally. The Streamlit dashboard (M4) is planned.
+Explore a 100-publication case study in a local Streamlit dashboard. Follow claim dependencies, navigate citations and compare keyword, semantic and hybrid retrieval. The project combines DuckDB, Parquet, NetworkX, D3.js and MiniLM.
+
+## Launch the dashboard
+
+With [uv](https://docs.astral.sh/uv/) and Python 3.13, run from the repository root.
+
+```sh
+uv sync --locked --group notebook
+uv run --locked --group notebook streamlit run app.py
+```
+
+Start with the **fictional demo**. Open Patent Explorer, switch between versions and search for “customer feedback” using BM25. No cloud account is needed. The screenshots below show the separate local BigQuery sample. Claims and evaluation require matching local artifacts. See the [setup and walkthrough](docs/m4.md) or try the [29 dashboard exercises](notebooks/07_dashboard.ipynb).
+
+![Overview showing 100 publications across 97 applications and the selected grant](docs/assets/overview.png)
+
+| Trace dependencies across versions | Explore citations with D3 |
+|---|---|
+| [![Five changed claims and 15 with upstream changes](docs/assets/impact.png)](docs/assets/impact.png) | [![Interactive citation network around the grant](docs/assets/network.png)](docs/assets/network.png) |
+| **Compare search rankings** | **Check sensitivity to the questions** |
+| [![Three retrieval methods side by side](docs/assets/search.png)](docs/assets/search.png) | [![NDCG at five by method and question](docs/assets/evaluation.png)](docs/assets/evaluation.png) |
+
+The [screenshot sources and limitations](docs/m4.md#release-boundaries) describe the December 27, 2026 UTC sample and the preliminary evaluation.
 
 ## Case study · One application, two publications
 
@@ -16,6 +37,8 @@ The [published application](https://patents.google.com/patent/US20250061465A1/en
 | Distinct patent publications cited | 9 | 13 |
 
 [Compare the wording side by side](notebooks/02_claims.ipynb) in exercise 24. Claims 1, 4, 9, 15 and 16 changed. Claim 1 now explicitly mentions depth-first search. Matching by number is a starting point for review. Text length and similarity alone cannot establish legal scope or explain why a claim changed.
+
+The dashboard also traces **15 unchanged claims** to changed upstream claims. For example, Claim 3 cites Claim 2, which cites Claim 1. A wording change in Claim 1 gives reviewers a reason to revisit the entire chain.
 
 ## Citation network for a published application
 
@@ -35,6 +58,7 @@ The four incoming citations reflect the 100-publication sample. Other publicatio
 | [M1 · Data foundation](docs/m1.md) | Estimates and caps BigQuery scans, then uses DuckDB to turn nested JSON into timestamped Parquet snapshots with checksums, row counts and date warnings. |
 | [M2 · Claim and citation analytics](docs/m2.md) | Segments claims, preserves canceled positions, extracts explicit dependencies, compares versions and builds directed citation graphs with source categories. |
 | [M3 · Retrieval and evaluation](docs/m3.md) | Compares BM25, MiniLM and hybrid search using rank-blind relevance judgments and a reproducible pilot benchmark. |
+| [M4 · Interactive dashboard](docs/m4.md) | Connects six Streamlit views to local data, claim analysis, citation networks, retrieval and evaluation. |
 
 ### What the sample covers
 
